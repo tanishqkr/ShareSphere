@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareSphere | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #d90429;
+            --secondary: #00b4d8;
+            --accent: #ffd166;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #adb5bd;
+            --shadow: rgba(0, 0, 0, 0.2);
+            --gradient-bg: linear-gradient(135deg, #ffafcc 0%, #ffc8dd 50%, #bde0fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --blur: blur(10px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding-top: 90px;
+        }
+.footer {
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 1.5rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 4rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--light);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=2000') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .header-group {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--gradient-bg);
+            padding: 10px 0;
+        }
+
+        .navbar {
+            background: var(--light);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 95%;
+            margin: 0 auto;
+            height: 70px;
+            border-radius: 20px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            bottom: -8px;
+            left: 0;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(217, 4, 41, 0.1));
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;  /* Added for dropdown */
+            cursor: pointer;     /* Added for dropdown */
+        }
+
+        /* Add new dropdown styles */
+        .user-profile-dropdown {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            z-index: 1;
+            padding: 10px 0;
+            min-width: 200px;
+            margin-top: 10px;
+            transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+        }
+
+        .user-profile-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .user-profile-dropdown a:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+        }
+
+        .user-profile:hover .user-profile-dropdown {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+
+        .user-profile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.2);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 8px var(--shadow);
+            transition: all 0.5s ease;
+        }
+
+        .user-profile:hover .user-avatar {
+            transform: rotate(360deg);
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 1400px;
+            padding: 2rem;
+            margin: 0 auto;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=2000') center/cover;
+            opacity: 0.1;
+            mix-blend-mode: overlay;
+        }
+
+        .welcome-banner h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--secondary));
+        }
+
+        .resource-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .resource-details {
+            padding: 2rem;
+        }
+
+        .resource-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .resource-description {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .owner-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .owner-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .owner-details {
+            font-size: 0.9rem;
+        }
+
+        .owner-name {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .owner-email {
+            color: var(--gray);
+        }
+
+        .add-resource-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .add-resource-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(217, 4, 41, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 100px;
+            }
+
+            .navbar {
+                width: 100%;
+                border-radius: 0;
+                margin: 0;
+                padding: 0.8rem 1rem;
+            }
+            
+            .navbar-links {
+                display: none;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .resources-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 1.8rem;
+            }
+
+            .welcome-banner {
+                padding: 2rem 1rem;
+            }
+
+            .welcome-banner h1 {
+                font-size: 1.8rem;
+            }
+
+            .resource-card {
+                margin: 0 1rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-group">
+        <nav class="navbar">
+          <a href="#" class="navbar-brand">ShareSphere</a>
+          <div class="navbar-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="viewresource.html">Resources</a>
+            <a href="borrow.html">Borrowed Resources</a>
+            <a href="donations.html">Donations</a>
+            <div class="user-profile">
+              <img src="https://ui-avatars.com/api/?name=tanishqkr&background=6366f1&color=fff" alt="Profile" class="user-avatar" id="userAvatar">
+              <span id="userName">tanishqkr</span>
+              <!-- Added dropdown menu -->
+              <div class="user-profile-dropdown">
+                <a href="#" id="logoutBtn">Logout</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+
+    <main class="main-content">
+        <div class="welcome-banner">
+            <h1>Welcome to ShareSphere</h1>
+            <p>Discover and share resources within your community</p>
+        </div>
+
+        <div class="resources-grid" id="resourcesContainer">
+            <!-- Resource cards will be dynamically added here -->
+        </div>
+    </main>
+
+    <a href="resource.html" class="add-resource-btn">
+        <i class="fas fa-plus"></i>
+    </a>
+
+    <script>
+        // Your original JavaScript remains exactly the same
+
+        const resources = [
+            { id: 1, name: "Professional Camera", description: "Canon EOS 5D Mark IV with 24-70mm lens", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", owner: { name: "Alice Johnson", email: "alice@example.com", avatar: "https://ui-avatars.com/api/?name=Alice+Johnson&background=6366f1&color=fff" } },
+            { id: 2, name: "Mountain Bike", description: "Trek Fuel EX 8 - Perfect for trail riding", image: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", owner: { name: "Bob Smith", email: "bob@example.com", avatar: "https://ui-avatars.com/api/?name=Bob+Smith&background=6366f1&color=fff" } },
+            { id: 3, name: "Camping Tent", description: "4-Person Coleman Sundome Tent", image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", owner: { name: "Carol White", email: "carol@example.com", avatar: "https://ui-avatars.com/api/?name=Carol+White&background=6366f1&color=fff" } },
+            { id: 4, name: "Gaming Laptop", description: "Alienware m15 R6 with NVIDIA RTX 3070", image: "https://images.pexels.com/photos/15919234/pexels-photo-15919234/free-photo-of-modern-technology-home-office.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2", owner: { name: "David Chen", email: "david@example.com", avatar: "https://ui-avatars.com/api/?name=David+Chen&background=6366f1&color=fff" } },
+            { id: 5, name: "Electric Scooter", description: "Xiaomi Mi Electric Scooter Pro 2", image: "https://images.pexels.com/photos/3671151/pexels-photo-3671151.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2", owner: { name: "Sarah Lee", email: "sarah@example.com", avatar: "https://images.pexels.com/photos/3671151/pexels-photo-3671151.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" } },
+            { id: 6, name: "DSLR Stabilizer", description: "DJI Ronin-SC for smooth video footage", image: "https://images.unsplash.com/photo-1593642532400-2682810df593?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", owner: { name: "Michael Brown", email: "michael@example.com", avatar: "https://ui-avatars.com/api/?name=Michael+Brown&background=6366f1&color=fff" } },
+            { id: 7, name: "Graphic Tablet", description: "Wacom Intuos Pro Medium", image: "https://images.pexels.com/photos/301792/pexels-photo-301792.jpeg?auto=compress&cs=tinysrgb&w=600", owner: { name: "Eve Adams", email: "eve@example.com", avatar: "https://ui-avatars.com/api/?name=Eve+Adams&background=6366f1&color=fff" } },
+            { id: 8, name: "Drone", description: "DJI Mavic Air 2 with 4K Camera", image: "https://images.pexels.com/photos/1353896/pexels-photo-1353896.jpeg?auto=compress&cs=tinysrgb&w=600", owner: { name: "Tom Green", email: "tom@example.com", avatar: "https://ui-avatars.com/api/?name=Tom+Green&background=6366f1&color=fff" } }
+        ];
+
+        function displayResources() {
+            const container = document.getElementById('resourcesContainer');
+            container.innerHTML = '';
+            resources.forEach(resource => {
+                container.innerHTML += `
+                    <div class="resource-card">
+                        <img src="${resource.image}" alt="${resource.name}" class="resource-image">
+                        <div class="resource-details">
+                            <h3 class="resource-title">${resource.name}</h3>
+                            <p class="resource-description">${resource.description}</p>
+                            <div class="owner-info">
+                                <img src="${resource.owner.avatar}" alt="${resource.owner.name}" class="owner-avatar">
+                                <div class="owner-details">
+                                    <div class="owner-name">${resource.owner.name}</div>
+                                    <div class="owner-email">${resource.owner.email}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function updateUserInfo() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                document.getElementById('userName').textContent = user.username;
+                document.getElementById('currentUser').textContent = user.username;
+                document.getElementById('userAvatar').src = 
+                    `https://ui-avatars.com/api/?name=${encodeURIComponent(user.username)}&background=6366f1&color=fff`;
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+        function updateUserProfile() {
+            const userName = 'tanishqkr'; // Using the provided username
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('userAvatar').src = 
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=6366f1&color=fff`;
+        }
+
+      
+
+        window.onload = function() {
+            displayResources();
+            updateUserInfo();
+            updateUserProfile();
+        };
+    
+            // Add logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                alert('User logged out successfully.');
+                window.location.href = 'login.html';
+            });
+        
+    </script>
+    <footer class="footer">
+    <p>&copy; 2025 ShareSphere | Developed by <a href="#">Tanish Porwal</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Resource</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --primary-dark: #d90429;
+      --secondary: #00b4d8;
+      --accent: #ffd166;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #adb5bd;
+      --shadow: rgba(0, 0, 0, 0.2);
+      --gradient-bg: linear-gradient(135deg, #ffafcc 0%, #ffc8dd 50%, #bde0fe 100%);
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --blur: blur(10px);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--gradient-bg);
+      color: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding-top: 90px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=2000') center/cover;
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    .header-group {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--gradient-bg);
+      padding: 10px 0;
+    }
+
+    .navbar {
+      background: var(--light);
+      padding: 0.8rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 95%;
+      margin: 0 auto;
+      height: 70px;
+      border-radius: 20px;
+      animation: slideInDown 0.8s ease-out;
+    }
+
+    .navbar-brand {
+      font-size: 2rem;
+      font-weight: 900;
+      text-decoration: none;
+      background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 4px;
+      bottom: -8px;
+      left: 0;
+      background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .navbar-brand:hover::after {
+      width: 100%;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+    }
+
+    .navbar-links a:hover {
+      color: var(--primary);
+      background: rgba(255, 107, 107, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 1.5rem;
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(217, 4, 41, 0.1));
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .user-profile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(217, 4, 41, 0.2);
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 8px var(--shadow);
+      transition: all 0.5s ease;
+    }
+
+    .user-profile:hover .user-avatar {
+      transform: rotate(360deg);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3rem;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+      margin: 20px auto;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    form::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--secondary));
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border: 2px solid var(--gray);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+    }
+
+    button {
+      background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(217, 4, 41, 0.4);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 100px;
+      }
+
+      .navbar {
+        width: 100%;
+        border-radius: 0;
+        margin: 0;
+        padding: 0.8rem 1rem;
+      }
+      
+      .navbar-links {
+        display: none;
+      }
+      
+      form {
+        margin: 20px 20px;
+        padding: 2rem;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar-brand {
+        font-size: 1.8rem;
+      }
+
+      form {
+        padding: 1.5rem;
+      }
+
+      input {
+        padding: 0.8rem;
+      }
+
+      button {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+    }
+    .footer {
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 1.5rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 4rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--light);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+  </style>
+</head>
+<body>
+  <div class="header-group">
+    <nav class="navbar">
+      <a href="#" class="navbar-brand">ShareSphere</a>
+      <div class="navbar-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="viewresource.html">Resources</a>
+        <a href="borrow.html">Borrowed Resources</a>
+        <a href="donations.html">Donations</a>
+        <div class="user-profile">
+          <img src="https://ui-avatars.com/api/?name=tanishqkr&background=6366f1&color=fff" alt="Profile" class="user-avatar" id="userAvatar">
+          <span id="userName">tanishqkr</span>
+          <!-- Added dropdown menu -->
+          <div class="user-profile-dropdown">
+            <a href="#" id="logoutBtn">Logout</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <h1>Add a Resource</h1>
+  <form action="http://localhost:5050/resource" method="POST">
+    <label>Resource Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Description:</label>
+    <input type="text" name="description" required>
+
+    <label>Condition:</label>
+    <input type="text" name="condition" required>
+
+    <label>Category:</label>
+    <input type="number" name="category" required>
+
+    <label>Location:</label>
+    <input type="number" name="location" required>
+
+    <label>Owner:</label>
+    <input type="number" name="owner" required>
+
+    <label>Image URL:</label>
+    <input type="url" name="image" placeholder="Enter image URL" required>
+
+    <button type="submit">Add Resource</button>
+  </form>
+  <footer class="footer">
+    <p>&copy; 2025 ShareSphere | Developed by <a href="#">Tanish Porwal</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | ShareSphere</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #007bff;
+      color: #fff;
+      padding: 20px;
+      height: 100vh;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .profile-card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .profile-card h3 {
+      margin: 0;
+    }
+
+    .resources-section {
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #007bff;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>ShareSphere</h2>
+    <a href="#profile">Profile</a>
+    <a href="#listed-resources">Listed Resources</a>
+    <a href="#borrowed-resources">Borrowed Resources</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Profile Section -->
+    <div class="profile-card" id="profile">
+      <h3>Loading Profile...</h3>
+      <p>Email: <span id="email"></span></p>
+      <p>Phone: <span id="phone"></span></p>
+      <p>Address: <span id="address"></span></p>
+    </div>
+
+    <!-- Listed Resources Section -->
+    <div class="resources-section" id="listed-resources">
+      <h3>Listed Resources</h3>
+      <div id="listed-resources-table">
+        <p>Loading Listed Resources...</p>
+      </div>
+    </div>
+
+    <!-- Borrowed Resources Section -->
+    <div class="resources-section" id="borrowed-resources">
+      <h3>Borrowed Resources</h3>
+      <div id="borrowed-resources-table">
+        <p>Loading Borrowed Resources...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fetch User Profile
+    fetch('http://localhost:5050/user', { credentials: 'include' }) // Ensure credentials are sent for session-based auth
+      .then(response => response.json())
+      .then(data => {
+        document.querySelector("#profile h3").textContent = data.Username;
+        document.querySelector("#email").textContent = data.Email;
+        document.querySelector("#phone").textContent = data.PhoneNumber || "N/A";
+        document.querySelector("#address").textContent = data.Address || "N/A";
+      })
+      .catch(error => {
+        console.error('Error fetching profile:', error);
+        document.querySelector("#profile h3").textContent = "Error loading profile.";
+      });
+
+    // Fetch User-Specific Listed Resources
+    fetch('http://localhost:5050/profile/resources', { credentials: 'include' }) // Ensure credentials are sent for session-based auth
+      .then(response => response.json())
+      .then(data => {
+        const listedResources = document.getElementById('listed-resources-table');
+        listedResources.innerHTML = ''; // Clear loading message
+
+        if (data.message) {
+          // If no resources are found
+          listedResources.innerHTML = `<p>${data.message}</p>`;
+        } else {
+          // Populate the table with resources
+          const table = document.createElement('table');
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th>Resource Name</th>
+                <th>Description</th>
+                <th>Condition</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Image</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.map(resource => `
+                <tr>
+                  <td>${resource.ResourceName}</td>
+                  <td>${resource.Description}</td>
+                  <td>${resource.ConditionName}</td>
+                  <td>${resource.CategoryName}</td>
+                  <td>${resource.LocationName}</td>
+                  <td><img src="${resource.Image}" alt="Resource Image" width="50"></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          `;
+          listedResources.appendChild(table);
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching listed resources:', error);
+        document.getElementById('listed-resources-table').innerHTML = '<p>Error loading listed resources.</p>';
+      });
+
+    // Fetch User-Specific Borrowed Resources
+    fetch('http://localhost:5050/profile/borrowed-resources', { credentials: 'include' }) // Ensure credentials are sent for session-based auth
+      .then(response => response.json())
+      .then(data => {
+        const borrowedResources = document.getElementById('borrowed-resources-table');
+        borrowedResources.innerHTML = ''; // Clear loading message
+
+        if (data.message) {
+          // If no borrowed resources are found
+          borrowedResources.innerHTML = `<p>${data.message}</p>`;
+        } else {
+          // Populate the table with borrowed resources
+          const table = document.createElement('table');
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th>Resource Name</th>
+                <th>Description</th>
+                <th>Condition</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Image</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.map(resource => `
+                <tr>
+                  <td>${resource.resource_name}</td>
+                  <td>${resource.description}</td>
+                  <td>${resource.item_condition}</td>
+                  <td>${resource.category}</td>
+                  <td>${resource.location}</td>
+                  <td>${new Date(resource.borrow_date).toLocaleDateString()}</td>
+                  <td>${new Date(resource.return_date).toLocaleDateString()}</td>
+                  <td><img src="${resource.image_url}" alt="Resource Image" width="50"></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          `;
+          borrowedResources.appendChild(table);
+        }
+      })
+      .catch(error => {
+        console.error('Error fetching borrowed resources:', error);
+        document.getElementById('borrowed-resources-table').innerHTML = '<p>Error loading borrowed resources.</p>';
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareSphere | Donations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #d90429;
+            --secondary: #00b4d8;
+            --accent: #ffd166;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #adb5bd;
+            --shadow: rgba(0, 0, 0, 0.2);
+            --gradient-bg: linear-gradient(135deg, #ffafcc 0%, #ffc8dd 50%, #bde0fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --blur: blur(10px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--dark);
+            min-height: 100vh;
+            padding-top: 90px;
+        }
+
+        .header-group {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--gradient-bg);
+            padding: 10px 0;
+        }
+
+        .navbar {
+            background: var(--light);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 95%;
+            margin: 0 auto;
+            height: 70px;
+            border-radius: 20px;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(217, 4, 41, 0.1));
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+        }
+
+        .user-profile-dropdown {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            z-index: 1;
+            padding: 10px 0;
+            min-width: 200px;
+            margin-top: 10px;
+            transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+        }
+
+        .user-profile-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .user-profile-dropdown a:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+        }
+
+        .user-profile:hover .user-profile-dropdown {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .donation-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .donation-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .donation-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .donation-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .donation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .donation-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .donation-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .donation-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .donation-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .donate-btn {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+        }
+
+        .footer {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+            
+            .donation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .view-donations-btn {
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.view-donations-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+}
+
+.view-donations-btn i {
+    font-size: 1.1rem;
+}
+.view-button {
+    background: linear-gradient(90deg, #ff758c, #ff7eb3); /* Pink gradient matching the food button */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px; /* Rounded button */
+    font-size: 16px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.view-button i {
+    font-size: 18px; /* Icon size */
+}
+
+.view-button:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+    </style>
+</head>
+<body>
+    <div class="header-group">
+        <nav class="navbar">
+          <a href="#" class="navbar-brand">ShareSphere</a>
+          <div class="navbar-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="viewresource.html">Resources</a>
+            <a href="borrow.html">Borrowed Resources</a>
+            <a href="donations.html">Donations</a>
+            <div class="user-profile">
+              <img src="https://ui-avatars.com/api/?name=tanishqkr&background=6366f1&color=fff" alt="Profile" class="user-avatar" id="userAvatar">
+              <span id="userName">tanishqkr</span>
+              <!-- Added dropdown menu -->
+              <div class="user-profile-dropdown">
+                <a href="#" id="logoutBtn">Logout</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+    <main class="main-content">
+        <!-- Clothes Donation Container -->
+        <div class="donation-container">
+            <div class="donation-header">
+                <i class="fas fa-tshirt"></i>
+                <h2>Clothes Donation</h2>
+            </div>
+            <div style="text-align: right; margin-bottom: 1rem;">
+                <a
+                    href="http://localhost:5050/clothes.html"
+                    class="view-donations-btn"
+                >
+                    <i class="fas fa-eye"></i> View Donated Clothes
+                </a>
+            </div>
+            
+            <div class="donation-grid">
+                <div class="donation-item">
+                    <h3>Winter Wear</h3>
+                    <p>Donate warm clothes, jackets, and sweaters to help those in need during winter.</p>
+                    
+                </div>
+                <div class="donation-item">
+                    <h3>Children's Clothing</h3>
+                    <p>Help children in need with clothes, shoes, and school uniforms.</p>
+                    
+                </div>
+                <div class="donation-item">
+                    <h3>Professional Attire</h3>
+                    <p>Support job seekers with professional clothing for interviews and work.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Donation Container -->
+        <div class="donation-container">
+            <div class="donation-header">
+                <i class="fas fa-utensils"></i>
+                <h2>Food Donation</h2>
+            </div>
+            <div style="text-align: right; margin-bottom: 1rem;">
+                <a
+                    href="http://localhost:5050/food.html"
+                    class="view-donations-btn"
+                >
+                    <i class="fas fa-eye"></i> View Donated Food
+                </a>
+                
+            </div>
+            <div class="donation-grid">
+                <div class="donation-item">
+                    <h3>Non-Perishable Food</h3>
+                    <p>Donate canned goods, dry foods, and other non-perishable items.</p>
+                </div>
+                <div class="donation-item">
+                    <h3>Fresh Produce</h3>
+                    <p>Share fresh fruits and vegetables from your garden or local market.</p>
+                </div>
+                <div class="donation-item">
+                    <h3>Baby Food</h3>
+                    <p>Help families with infants by donating baby food and formula.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 ShareSphere | Developed by <a href="#">Tanish Porwal</a></p>
+    </footer>
+
+    <script>
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('User logged out successfully.');
+            window.location.href = 'login.html';
+        });
+
+        // Update user profile
+        function updateUserProfile() {
+            const userName = 'tanishqkr'; // Using the provided username
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('userAvatar').src = 
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=6366f1&color=fff`;
+        }
+
+        // Call when page loads
+        window.onload = function() {
+            updateUserProfile();
+        };
+    </script>
+</body>
+</html>

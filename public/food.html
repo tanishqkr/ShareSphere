@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Donations | ShareSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #d90429;
+            --secondary: #00b4d8;
+            --accent: #ffd166;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #adb5bd;
+            --shadow: rgba(0, 0, 0, 0.2);
+            --gradient-bg: linear-gradient(135deg, #ffafcc 0%, #ffc8dd 50%, #bde0fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --blur: blur(10px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding-top: 90px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=2000') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        /* Navbar Styles */
+        .header-group {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--gradient-bg);
+            padding: 10px 0;
+        }
+
+        .navbar {
+            background: var(--light);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 95%;
+            margin: 0 auto;
+            height: 70px;
+            border-radius: 20px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            bottom: -8px;
+            left: 0;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.1), rgba(217, 4, 41, 0.1));
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-profile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.2);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 8px var(--shadow);
+            transition: all 0.5s ease;
+        }
+
+        .user-profile:hover .user-avatar {
+            transform: rotate(360deg);
+        }
+                /* Content and Card Styles */
+                .content-wrapper {
+            width: 95%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-donation-btn {
+            background: white;
+            color: var(--primary-dark);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .add-donation-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .food-card:hover .food-image {
+            transform: scale(1.05);
+        }
+
+        .food-info {
+            padding: 1.5rem;
+        }
+
+        .food-name {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .food-details {
+            font-size: 0.95em;
+            color: var(--dark);
+            margin: 0.8rem 0;
+            line-height: 1.6;
+        }
+
+        .status-available {
+            color: #27ae60;
+            font-weight: bold;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(39, 174, 96, 0.1);
+            border-radius: 30px;
+            margin-top: 1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: var(--blur);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInUp 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+        }
+
+        .modal-content h2 {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 1rem 0;
+            margin-top: 0;
+            z-index: 2;
+            color: var(--primary-dark);
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        .close:hover {
+            color: var(--primary-dark);
+            background: rgba(255, 107, 107, 0.1);
+            transform: rotate(90deg);
+        }
+
+        /* Form Styles */
+        #donationForm {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 0.2rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+                /* Submit Button Styles */
+                .submit-btn {
+            position: sticky;
+            bottom: 0;
+            margin-top: auto;
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.3);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: linear-gradient(45deg, rgba(217, 4, 41, 0.95), rgba(255, 107, 107, 0.95));
+            color: white;
+            padding: 2rem;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Dropdown menu styles */
+        .user-profile-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            z-index: 1;
+            padding: 10px 0;
+            min-width: 200px;
+            margin-top: 0.5rem;
+        }
+
+        .user-profile-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile-dropdown a:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+            color: var(--primary);
+        }
+
+        .user-profile:hover .user-profile-dropdown {
+            display: block;
+            animation: fadeInDown 0.3s ease-out;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+
+            .navbar-links {
+                gap: 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+                padding: 1.5rem;
+            }
+
+            .food-container {
+                grid-template-columns: 1fr;
+                padding: 0.5rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .add-donation-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .navbar-links a {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .user-profile {
+                padding: 0.3rem 0.8rem;
+            }
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+            }
+
+            .modal-content {
+                padding: 1rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .submit-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-group">
+        <nav class="navbar">
+            <a href="#" class="navbar-brand">ShareSphere</a>
+            <div class="navbar-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="viewresource.html">Resources</a>
+                <a href="borrow.html">Borrowed Resources</a>
+                <a href="donations.html">Donations</a>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=tanishqkr&background=6366f1&color=fff" alt="Profile" class="user-avatar" id="userAvatar">
+                    <span id="userName">tanishqkr</span>
+                    <div class="user-profile-dropdown">
+                        <a href="#" id="logoutBtn">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="header">
+            <h1>Food Donations</h1>
+            <button class="add-donation-btn" onclick="openDonationModal()">Add Food Donation</button>
+        </div>
+
+        <div id="foodContainer" class="food-container">
+            <!-- Food cards will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Modal for adding new donation -->
+    <div id="donationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDonationModal()">&times;</span>
+            <h2>Add New Food Donation</h2>
+            <form id="donationForm" onsubmit="submitDonation(event)">
+                <div class="form-group">
+                    <label for="item_name">Food Item Name</label>
+                    <input type="text" id="item_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="type">Type</label>
+                    <input type="text" id="type" required>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="expiry_date">Expiry Date</label>
+                    <input type="date" id="expiry_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="storage_instructions">Storage Instructions</label>
+                    <input type="text" id="storage_instructions">
+                </div>
+                <div class="form-group">
+                    <label for="dietary_info">Dietary Information</label>
+                    <input type="text" id="dietary_info">
+                </div>
+                <div class="form-group">
+                    <label for="image_url">Image URL</label>
+                    <input type="url" id="image_url" required>
+                </div>
+                <button type="submit" class="submit-btn">Submit Donation</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Contact Us</p>
+        <p>Email: <a href="mailto:support@sharesphere.com">support@sharesphere.com</a></p>
+        <p>Phone: <a href="tel:+123456789">+123 456 789</a></p>
+        <p>Follow us on <a href="https://twitter.com/sharesphere" target="_blank">Twitter</a> and <a href="https://facebook.com/sharesphere" target="_blank">Facebook</a></p>
+    </footer>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchFood();
+        });
+
+        async function fetchFood() {
+            try {
+                const response = await fetch('/api/food');
+                const foodItems = await response.json();
+                displayFood(foodItems);
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('foodContainer').innerHTML = 
+                    '<p style="text-align: center; color: red;">Error loading food donations. Please try again later.</p>';
+            }
+        }
+
+        function displayFood(foodItems) {
+            const container = document.getElementById('foodContainer');
+            container.innerHTML = '';
+
+            if (foodItems.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #555;">No food donations available.</p>';
+                return;
+            }
+
+            foodItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'food-card';
+                card.innerHTML = `
+                    <img src="${item.image_url}" alt="${item.item_name}" class="food-image"
+                         onerror="this.src='https://via.placeholder.com/300x200?text=No+Image+Available'">
+                    <div class="food-info">
+                        <h2 class="food-name">${item.item_name}</h2>
+                        <p class="food-details"><strong>Description:</strong> ${item.description}</p>
+                        <p class="food-details"><strong>Type:</strong> ${item.type}</p>
+                        <p class="food-details"><strong>Quantity:</strong> ${item.quantity}</p>
+                        <p class="food-details"><strong>Expiry Date:</strong> ${new Date(item.expiry_date).toLocaleDateString()}</p>
+                        <p class="food-details"><strong>Storage:</strong> ${item.storage_instructions}</p>
+                        <p class="food-details"><strong>Dietary Info:</strong> ${item.dietary_info}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openDonationModal() {
+            const modal = document.getElementById('donationModal');
+            modal.style.display = 'block';
+            // Remove this line since we're handling overflow differently now
+            // document.body.style.overflow = 'hidden';
+        }
+
+        function closeDonationModal() {
+            const modal = document.getElementById('donationModal');
+            modal.style.display = 'none';
+            document.getElementById('donationForm').reset();
+            // Remove this line since we're handling overflow differently now
+            // document.body.style.overflow = 'auto';
+        }
+
+        async function submitDonation(event) {
+            event.preventDefault();
+
+            const formData = {
+                item_name: document.getElementById('item_name').value,
+                description: document.getElementById('description').value,
+                type: document.getElementById('type').value,
+                quantity: parseInt(document.getElementById('quantity').value),
+                expiry_date: document.getElementById('expiry_date').value,
+                storage_instructions: document.getElementById('storage_instructions').value,
+                dietary_info: document.getElementById('dietary_info').value,
+                image_url: document.getElementById('image_url').value
+            };
+
+            try {
+                const response = await fetch('/api/food', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Food donation added successfully!');
+                    closeDonationModal();
+                    fetchFood(); // Refresh the food list
+                } else {
+                    alert('Error adding food donation: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error adding food donation. Please try again.');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('donationModal')) {
+                closeDonationModal();
+            }
+        };
+    </script>
+</body>
+</html>
